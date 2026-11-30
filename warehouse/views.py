@@ -92,3 +92,11 @@ class ShuttleStatusAPIView(APIView):
     def get(self, request):
         shuttle = get_object_or_404(Shuttle, identifier="SH-001")
         return Response(ShuttleSerializer(shuttle).data)
+
+
+class ShuttleListAPIView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        shuttles = Shuttle.objects.order_by("identifier")
+        return Response(ShuttleSerializer(shuttles, many=True).data)

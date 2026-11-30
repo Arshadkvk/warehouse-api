@@ -4,6 +4,7 @@ from .views import (
     LoadPalletAPIView,
     LocationDetailAPIView,
     PalletListAPIView,
+    ShuttleListAPIView,
     ShuttleStatusAPIView,
     UnloadPalletAPIView,
     WarehouseLocationsAPIView,
@@ -16,4 +17,5 @@ urlpatterns = [
     path("load/", LoadPalletAPIView.as_view(), name="load-pallet"),
     path("unload/", UnloadPalletAPIView.as_view(), name="unload-pallet"),
     path("shuttle/", ShuttleStatusAPIView.as_view(), name="shuttle-status"),
+    path("shuttles/", ShuttleListAPIView.as_view(), name="shuttle-list"),
 ]
